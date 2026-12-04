@@ -1,0 +1,37 @@
+{
+  "snapshot": "snapshot.db",
+  "fingerprint": {
+    "rows": 766223,
+    "tickers": 612,
+    "first": "2021-01-04",
+    "last": "2026-12-02",
+    "sha256_16": "22ff2420d0067af0"
+  },
+  "sessions": 1426,
+  "price_tol": 0.002,
+  "envelope_min_down": 0.1,
+  "arb_regimes": [
+    [
+      "2020-03-13",
+      0.07
+    ],
+    [
+      "2023-06-05",
+      0.15
+    ],
+    [
+      "2023-09-04",
+      "symmetric"
+    ],
+    [
+      "2025-04-08",
+      0.15
+    ],
+    [
+      "2026-10-19",
+      0.07
+    ]
+  ],
+  "horizon": 5,
+  "panel_rows": 766223
+}

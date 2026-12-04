@@ -1,0 +1,483 @@
+{
+  "first_test": "2023-01-01",
+  "tick_max": 0.01,
+  "reference": "HAR (per stock)",
+  "second_reference": "HAR + bad news (pooled)",
+  "features": [
+    "log_rv_d",
+    "log_rv_w",
+    "log_rv_m",
+    "neg_d",
+    "neg_w",
+    "neg_m",
+    "ret_d",
+    "sign_d",
+    "dlog_turn",
+    "log_mkt_d",
+    "log_mkt_w",
+    "log_tick_rel",
+    "cal_days",
+    "dow"
+  ],
+  "validation_share": 0.2,
+  "folds": [
+    {
+      "fold": 1,
+      "train_end": "2022-12-23",
+      "test": "2023-01-02 to 2023-06-27",
+      "names": 171,
+      "train_rows": 70310,
+      "chosen": {
+        "HAR + bad news (gamma fit)": {
+          "params": {
+            "alpha": 0.0001
+          },
+          "smear": 1.0,
+          "val_qlike": 0.2575
+        },
+        "Ridge": {
+          "params": {
+            "alpha": 0.1
+          },
+          "smear": 1.2636,
+          "val_qlike": 0.2477
+        },
+        "Lasso": {
+          "params": {
+            "alpha": 0.0001
+          },
+          "smear": 1.2638,
+          "val_qlike": 0.2477
+        },
+        "Gamma GLM": {
+          "params": {
+            "alpha": 0.0001
+          },
+          "smear": 1.0,
+          "val_qlike": 0.2526
+        },
+        "GBM (log)": {
+          "params": {
+            "learning_rate": 0.05,
+            "max_leaf_nodes": 31,
+            "min_samples_leaf": 1000,
+            "max_iter": 150
+          },
+          "smear": 1.3418,
+          "val_qlike": 0.2525
+        },
+        "GBM (gamma)": {
+          "params": {
+            "learning_rate": 0.05,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 1000,
+            "max_iter": 150
+          },
+          "smear": 1.0,
+          "val_qlike": 0.2517
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "train_end": "2023-06-20",
+      "test": "2023-07-03 to 2023-12-29",
+      "names": 174,
+      "train_rows": 85328,
+      "chosen": {
+        "HAR + bad news (gamma fit)": {
+          "params": {
+            "alpha": 0.0001
+          },
+          "smear": 1.0,
+          "val_qlike": 0.2764
+        },
+        "Ridge": {
+          "params": {
+            "alpha": 1000.0
+          },
+          "smear": 1.2772,
+          "val_qlike": 0.2782
+        },
+        "Lasso": {
+          "params": {
+            "alpha": 0.01
+          },
+          "smear": 1.2888,
+          "val_qlike": 0.2777
+        },
+        "Gamma GLM": {
+          "params": {
+            "alpha": 0.0001
+          },
+          "smear": 1.0,
+          "val_qlike": 0.2698
+        },
+        "GBM (log)": {
+          "params": {
+            "learning_rate": 0.05,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 200,
+            "max_iter": 400
+          },
+          "smear": 1.2551,
+          "val_qlike": 0.2697
+        },
+        "GBM (gamma)": {
+          "params": {
+            "learning_rate": 0.05,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 200,
+            "max_iter": 400
+          },
+          "smear": 1.0,
+          "val_qlike": 0.2649
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "train_end": "2023-12-20",
+      "test": "2024-01-02 to 2024-06-28",
+      "names": 185,
+      "train_rows": 104746,
+      "chosen": {
+        "HAR + bad news (gamma fit)": {
+          "params": {
+            "alpha": 0.1
+          },
+          "smear": 1.0,
+          "val_qlike": 0.4301
+        },
+        "Ridge": {
+          "params": {
+            "alpha": 100000.0
+          },
+          "smear": 1.4442,
+          "val_qlike": 0.4266
+        },
+        "Lasso": {
+          "params": {
+            "alpha": 0.03
+          },
+          "smear": 1.6469,
+          "val_qlike": 0.5236
+        },
+        "Gamma GLM": {
+          "params": {
+            "alpha": 0.1
+          },
+          "smear": 1.0,
+          "val_qlike": 0.3921
+        },
+        "GBM (log)": {
+          "params": {
+            "learning_rate": 0.05,
+            "max_leaf_nodes": 31,
+            "min_samples_leaf": 1000,
+            "max_iter": 150
+          },
+          "smear": 1.4598,
+          "val_qlike": 0.4087
+        },
+        "GBM (gamma)": {
+          "params": {
+            "learning_rate": 0.05,
+            "max_leaf_nodes": 31,
+            "min_samples_leaf": 1000,
+            "max_iter": 150
+          },
+          "smear": 1.0,
+          "val_qlike": 0.363
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "train_end": "2024-06-21",
+      "test": "2024-07-01 to 2024-12-30",
+      "names": 188,
+      "train_rows": 121119,
+      "chosen": {
+        "HAR + bad news (gamma fit)": {
+          "params": {
+            "alpha": 0.1
+          },
+          "smear": 1.0,
+          "val_qlike": 0.5071
+        },
+        "Ridge": {
+          "params": {
+            "alpha": 100000.0
+          },
+          "smear": 1.6033,
+          "val_qlike": 0.5026
+        },
+        "Lasso": {
+          "params": {
+            "alpha": 0.03
+          },
+          "smear": 1.8674,
+          "val_qlike": 0.6301
+        },
+        "Gamma GLM": {
+          "params": {
+            "alpha": 0.1
+          },
+          "smear": 1.0,
+          "val_qlike": 0.4437
+        },
+        "GBM (log)": {
+          "params": {
+            "learning_rate": 0.05,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 1000,
+            "max_iter": 150
+          },
+          "smear": 1.6472,
+          "val_qlike": 0.5001
+        },
+        "GBM (gamma)": {
+          "params": {
+            "learning_rate": 0.05,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 1000,
+            "max_iter": 150
+          },
+          "smear": 1.0,
+          "val_qlike": 0.4081
+        }
+      }
+    },
+    {
+      "fold": 5,
+      "train_end": "2024-12-19",
+      "test": "2025-01-02 to 2025-06-30",
+      "names": 189,
+      "train_rows": 138223,
+      "chosen": {
+        "HAR + bad news (gamma fit)": {
+          "params": {
+            "alpha": 0.1
+          },
+          "smear": 1.0,
+          "val_qlike": 0.4386
+        },
+        "Ridge": {
+          "params": {
+            "alpha": 100000.0
+          },
+          "smear": 1.5448,
+          "val_qlike": 0.4405
+        },
+        "Lasso": {
+          "params": {
+            "alpha": 0.03
+          },
+          "smear": 1.6152,
+          "val_qlike": 0.4786
+        },
+        "Gamma GLM": {
+          "params": {
+            "alpha": 0.1
+          },
+          "smear": 1.0,
+          "val_qlike": 0.396
+        },
+        "GBM (log)": {
+          "params": {
+            "learning_rate": 0.05,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 200,
+            "max_iter": 400
+          },
+          "smear": 1.5437,
+          "val_qlike": 0.4335
+        },
+        "GBM (gamma)": {
+          "params": {
+            "learning_rate": 0.05,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 200,
+            "max_iter": 150
+          },
+          "smear": 1.0,
+          "val_qlike": 0.3643
+        }
+      }
+    },
+    {
+      "fold": 6,
+      "train_end": "2025-06-20",
+      "test": "2025-07-01 to 2025-12-30",
+      "names": 187,
+      "train_rows": 152426,
+      "chosen": {
+        "HAR + bad news (gamma fit)": {
+          "params": {
+            "alpha": 0.0001
+          },
+          "smear": 1.0,
+          "val_qlike": 0.3816
+        },
+        "Ridge": {
+          "params": {
+            "alpha": 1000.0
+          },
+          "smear": 1.4951,
+          "val_qlike": 0.3783
+        },
+        "Lasso": {
+          "params": {
+            "alpha": 0.03
+          },
+          "smear": 1.5028,
+          "val_qlike": 0.376
+        },
+        "Gamma GLM": {
+          "params": {
+            "alpha": 0.001
+          },
+          "smear": 1.0,
+          "val_qlike": 0.3552
+        },
+        "GBM (log)": {
+          "params": {
+            "learning_rate": 0.05,
+            "max_leaf_nodes": 31,
+            "min_samples_leaf": 200,
+            "max_iter": 400
+          },
+          "smear": 1.4892,
+          "val_qlike": 0.3639
+        },
+        "GBM (gamma)": {
+          "params": {
+            "learning_rate": 0.05,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 200,
+            "max_iter": 150
+          },
+          "smear": 1.0,
+          "val_qlike": 0.3527
+        }
+      }
+    },
+    {
+      "fold": 7,
+      "train_end": "2025-12-19",
+      "test": "2026-01-02 to 2026-06-30",
+      "names": 193,
+      "train_rows": 174167,
+      "chosen": {
+        "HAR + bad news (gamma fit)": {
+          "params": {
+            "alpha": 0.0001
+          },
+          "smear": 1.0,
+          "val_qlike": 0.4057
+        },
+        "Ridge": {
+          "params": {
+            "alpha": 1000.0
+          },
+          "smear": 1.5387,
+          "val_qlike": 0.3956
+        },
+        "Lasso": {
+          "params": {
+            "alpha": 0.01
+          },
+          "smear": 1.5208,
+          "val_qlike": 0.3931
+        },
+        "Gamma GLM": {
+          "params": {
+            "alpha": 0.001
+          },
+          "smear": 1.0,
+          "val_qlike": 0.3747
+        },
+        "GBM (log)": {
+          "params": {
+            "learning_rate": 0.05,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 1000,
+            "max_iter": 150
+          },
+          "smear": 1.5548,
+          "val_qlike": 0.383
+        },
+        "GBM (gamma)": {
+          "params": {
+            "learning_rate": 0.05,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 1000,
+            "max_iter": 150
+          },
+          "smear": 1.0,
+          "val_qlike": 0.3767
+        }
+      }
+    },
+    {
+      "fold": 8,
+      "train_end": "2026-06-23",
+      "test": "2026-07-01 to 2026-11-25",
+      "names": 196,
+      "train_rows": 194789,
+      "chosen": {
+        "HAR + bad news (gamma fit)": {
+          "params": {
+            "alpha": 0.0001
+          },
+          "smear": 1.0,
+          "val_qlike": 0.4163
+        },
+        "Ridge": {
+          "params": {
+            "alpha": 0.1
+          },
+          "smear": 1.634,
+          "val_qlike": 0.4148
+        },
+        "Lasso": {
+          "params": {
+            "alpha": 0.03
+          },
+          "smear": 1.6256,
+          "val_qlike": 0.4073
+        },
+        "Gamma GLM": {
+          "params": {
+            "alpha": 0.01
+          },
+          "smear": 1.0,
+          "val_qlike": 0.3952
+        },
+        "GBM (log)": {
+          "params": {
+            "learning_rate": 0.05,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 200,
+            "max_iter": 400
+          },
+          "smear": 1.723,
+          "val_qlike": 0.3904
+        },
+        "GBM (gamma)": {
+          "params": {
+            "learning_rate": 0.05,
+            "max_leaf_nodes": 15,
+            "min_samples_leaf": 1000,
+            "max_iter": 150
+          },
+          "smear": 1.0,
+          "val_qlike": 0.4125
+        }
+      }
+    }
+  ],
+  "dropped_incomplete_rows": 0,
+  "runtime_s": 156
+}
