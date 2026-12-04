@@ -59,10 +59,10 @@ the 15.8 points.
    normal (−17.0%) and turbulent (−17.4%) markets, each significant at 5% before
    correction, and 65% of it comes from turbulent weeks. By liquidity, it sits in the
    most liquid third (−28.6%) and the least liquid third (−13.7%); the middle third gains
-   only 3.8%. By price, names at Rp500 to 2,000 carry 59% of the gain (−25.0%).
+   only 3.8%. By price, names at Rp500 to 2,000 carry 59% of the gain (−25.4%).
 
-6. GARCH(1,1) and GJR-GARCH on close-to-close returns are 42% to 46% worse than HAR. After
-   a hindsight scaling that fixes their level they are still 32% to 35% worse, so their
+6. GARCH(1,1) and GJR-GARCH on close-to-close returns are 42% to 47% worse than HAR. After
+   a hindsight scaling that fixes their level they are still 33% to 36% worse, so their
    problem is timing. Log-fit ridge and lasso do not beat HAR, and a naive last-week
    forecast is 265% worse.
 
@@ -78,7 +78,7 @@ weaker p-value.
 
 ## Limits
 
-The proxy uses daily ranges because there is no intraday data. It runs 7% to 56% above
+The proxy uses daily ranges because there is no intraday data. It runs 4% to 57% above
 squared close-to-close returns depending on price, so the results are about forecasting
 this proxy. Price limits cap the observed range on limit days, and those days carry half
 the gain.

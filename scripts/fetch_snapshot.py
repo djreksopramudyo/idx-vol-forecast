@@ -69,9 +69,13 @@ def main() -> int:
     if out.exists():
         raise SystemExit(f"{out} exists; delete it first so two downloads are never mixed")
     out.parent.mkdir(parents=True, exist_ok=True)
+    # Download into a side file and rename only when every ticker came back, so an
+    # interrupted or partial download never sits where the pipeline looks for data.
+    part = out.with_name(out.name + ".part")
+    part.unlink(missing_ok=True)
     print(f"{len(tickers)} tickers; fetching {args.start} to {args.end} (end exclusive)")
 
-    con = sqlite3.connect(out)
+    con = sqlite3.connect(part)
     con.executescript("""
         CREATE TABLE raw_bars (ticker TEXT, date TEXT, open REAL, high REAL, low REAL,
             close REAL, adj_close REAL, volume REAL, dividends REAL, splits REAL,
@@ -105,6 +109,10 @@ def main() -> int:
     con.commit()
     con.close()
     print(f"done: {got} fetched, {len(missing)} missing: {missing}")
+    if missing:
+        print(f"Incomplete download kept as {part}; {out} was not written. Run again.")
+        return 1
+    part.replace(out)
     print("fingerprint:", data.snapshot_fingerprint(out))
     return 0
 

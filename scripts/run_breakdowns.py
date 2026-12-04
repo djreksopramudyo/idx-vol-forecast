@@ -50,7 +50,7 @@ def window_flags(panel: pd.DataFrame) -> pd.DataFrame:
 
 def add_groups(res: pd.DataFrame, panel: pd.DataFrame, sessions: pd.DatetimeIndex) -> pd.DataFrame:
     folds = {f.number: f for f in evaluate.make_folds(sessions, "2023-01-01")}
-    cols = ["ticker", "date", "sess", "close", "turnover", "mkt_w"]
+    cols = ["ticker", "date", "sess", "traded_close", "turnover", "mkt_w"]
     res = res.merge(panel[cols], on=["ticker", "date"], how="left")
     res = res.join(window_flags(panel), on=["sess", "ticker"])
     res["regime"] = ""
@@ -69,7 +69,7 @@ def add_groups(res: pd.DataFrame, panel: pd.DataFrame, sessions: pd.DatetimeInde
         q = med.quantile([1 / 3, 2 / 3]).to_numpy()
         lab = pd.Series(np.select([med <= q[0], med <= q[1]], ["1 low", "2 mid"], "3 high"), index=med.index)
         res.loc[m, "liquidity"] = res.loc[m, "ticker"].map(lab)
-    res["price"] = pd.cut(res["close"], [0, 500, 2000, np.inf],
+    res["price"] = pd.cut(res["traded_close"], [0, 500, 2000, np.inf],
                           labels=["1 under Rp500", "2 Rp500-2,000", "3 over Rp2,000"]).astype(str)
     res["limit_window"] = np.select(
         [res["win_locked_down"], res["win_locked_up"]], ["3 limit-down day", "2 limit-up day only"],

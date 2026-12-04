@@ -25,7 +25,7 @@ are Holm-corrected across the 10 models.
 | EWMA | −1.7% | −5.6% | 3 / 8 | 1.000 | no |
 | HAR (pooled) | −2.1% | −12.0% | 4 / 8 | 1.000 | no |
 | HAR + bad news (pooled) | −3.2% | −11.1% | 4 / 8 | 1.000 | no |
-| GARCH(1,1), Student-t | +41.6% | +91.2% | 0 / 8 | 0.024 | no |
+| GARCH(1,1), Student-t | +42.1% | +93.3% | 0 / 8 | 0.023 | no |
 | HAR + bad news, fit on QLIKE | −7.7% | −11.1% | 6 / 8 | 0.526 | no |
 | Ridge (log fit) | +0.3% | −8.2% | 5 / 8 | 1.000 | no |
 | Lasso (log fit) | +2.6% | −10.4% | 4 / 8 | 1.000 | no |
@@ -93,7 +93,7 @@ Price data is not committed. The results here come from a snapshot with this fin
 Yahoo revises its history, so a fresh download can differ slightly and change the numbers
 a little. A test refetch of three names matched the snapshot exactly.
 
-Run the tests alone with `.venv/Scripts/python -m pytest` (50 tests: the IDX rules, data
+Run the tests alone with `.venv/Scripts/python -m pytest` (51 tests: the IDX rules, data
 flags, the target, the folds and losses, and each model family on simulated data).
 
 ## Data source and disclaimer

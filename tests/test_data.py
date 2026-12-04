@@ -32,6 +32,19 @@ def test_traded_reference_uses_split_units():
     assert np.isclose(p.loc[3, "ref"], p.loc[2, "close"])
 
 
+def test_price_groups_use_the_traded_price():
+    # A name stored at Rp1,000 that later split 10-for-1 traded at Rp10,000.
+    df = bars(6)
+    df.loc[4, "splits"] = 10.0
+    p = data.prepare(df)
+    assert np.allclose(p.loc[:3, "traded_close"], p.loc[:3, "close"] * 10.0)
+    assert np.allclose(p.loc[4:, "traded_close"], p.loc[4:, "close"])
+    scale = pd.Series({pd.Interval(5000, np.inf): 2.0, pd.Interval(500, 2000): 1.0})
+    from src.models import garch
+    f = garch.apply_scale(p, pd.Series(1.0, index=p.index), scale.rename_axis(None))
+    assert (f.loc[:3] == 2.0).all() and (f.loc[4:] == 1.0).all()
+
+
 def test_bar_checks():
     df = bars(5)
     df.loc[2, "high"] = df.loc[2, ["open", "close"]].max() - 5

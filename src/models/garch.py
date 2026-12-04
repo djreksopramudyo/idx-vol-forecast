@@ -6,7 +6,7 @@ origin's forecast uses returns up to that day only. The 5-day forecast is
 the mean of the 1- to 5-step variance forecasts.
 
 GARCH forecasts close-to-close variance, which sits below the range proxy
-(phase 1: 7-56% depending on price). ``level_scale`` measures that ratio by
+(phase 1: 4-57% depending on price). ``level_scale`` measures that ratio by
 price bucket on the training rows; the runner multiplies the forecasts by it.
 """
 
@@ -50,12 +50,12 @@ def fit_forecast(dates: np.ndarray, returns: np.ndarray, n_train: int, gjr: bool
 
 
 def level_scale(train: pd.DataFrame) -> pd.Series:
-    """Mean proxy over mean squared close-to-close return, by price bucket."""
-    b = pd.cut(train["close"], PRICE_BUCKETS)
+    """Mean proxy over mean squared close-to-close return, by traded-price bucket."""
+    b = pd.cut(train["traded_close"], PRICE_BUCKETS)
     g = train.groupby(b, observed=True)
     return g["var_gk"].mean() / g["var_cc"].mean()
 
 
 def apply_scale(test: pd.DataFrame, forecast: pd.Series, scale: pd.Series) -> pd.Series:
-    b = pd.cut(test["close"], PRICE_BUCKETS)
+    b = pd.cut(test["traded_close"], PRICE_BUCKETS)
     return forecast * b.map(scale).astype(float).to_numpy()

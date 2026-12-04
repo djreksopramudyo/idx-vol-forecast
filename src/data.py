@@ -96,6 +96,8 @@ def prepare(df: pd.DataFrame, sessions: pd.DatetimeIndex | None = None) -> pd.Da
     pc            previous stored close of the same ticker (split-adjusted units)
     prev_gap      the previous row is not the previous session (suspension, listing)
     ref           reference price in traded rupiah: yesterday's close in today's units
+    traded_close  the close that actually traded (stored close times later splits);
+                  use it, not ``close``, for anything that depends on the price level
     tick_rel      tick size over today's traded close (known at the close)
     bad_bar       a price missing or non-positive, or high/low not bracketing open/close
     bad_limit     open, high or low outside the widest limit the rules allow
@@ -118,9 +120,9 @@ def prepare(df: pd.DataFrame, sessions: pd.DatetimeIndex | None = None) -> pd.Da
     out["prev_gap"] = (out["sess"] - g["sess"].shift()).ne(1)
 
     f = split_factor_after(out["splits"], out["ticker"])
-    traded_close = out["close"] * f
+    out["traded_close"] = out["close"] * f
     out["ref"] = out["pc"] * f
-    out["tick_rel"] = rules.tick_size(traded_close) / traded_close
+    out["tick_rel"] = rules.tick_size(out["traded_close"]) / out["traded_close"]
     out["under_rp50"] = ((out["low"] * f < rules.MIN_PRICE_BEFORE_RP1 - 1e-9)
                         & (out["date"] < rules.RP1_RULE_FROM))
 

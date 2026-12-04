@@ -65,7 +65,7 @@ def main() -> None:
     p = data.prepare(raw, sessions)
     p = target.add_targets(target.add_daily(p))
     p["tier"] = pd.cut(p["ref"], [0, 200, 5000, np.inf], labels=["≤200", "200–5k", ">5k"])
-    p["bucket"] = pd.cut(p["close"], PRICE_BUCKETS, labels=BUCKET_LABELS)
+    p["bucket"] = pd.cut(p["traded_close"], PRICE_BUCKETS, labels=BUCKET_LABELS)
     usable = target.usable(p)
     p.drop(columns=["tier", "bucket"]).to_parquet(PANEL, index=False)
 

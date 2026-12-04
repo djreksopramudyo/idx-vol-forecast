@@ -115,7 +115,7 @@ def test_garch_forecast_ignores_future_returns():
 
 
 def test_level_scale_by_price_bucket():
-    train = pd.DataFrame({"close": [50, 50, 3000, 3000], "var_gk": [2.0, 4.0, 1.0, 1.0],
+    train = pd.DataFrame({"traded_close": [50, 50, 3000, 3000], "var_gk": [2.0, 4.0, 1.0, 1.0],
                           "var_cc": [1.0, 1.0, 1.0, 1.0]})
     s = garch.level_scale(train)
     assert s.iloc[0] == pytest.approx(3.0) and s.iloc[-1] == pytest.approx(1.0)
