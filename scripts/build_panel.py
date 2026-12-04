@@ -115,7 +115,11 @@ def main() -> None:
     by_year = p.groupby(p["date"].dt.year)["bad_limit"].sum().astype(int)
     w("Bad prints (`bad_limit`) by year: "
       + ", ".join(f"{y}: {n:,}" for y, n in by_year.items()) + ".")
-    bad = p.loc[p["bad_limit"], ["ticker", "date", "pc", "open", "high", "low", "close"]]
+    # Moves against the previous close, not Yahoo's prices: the repository does not
+    # redistribute the vendor's quotes.
+    bad = p.loc[p["bad_limit"], ["ticker", "date"]].copy()
+    for c in ("open", "high", "low", "close"):
+        bad[f"{c}_vs_prev_close"] = (p.loc[p["bad_limit"], c] / p.loc[p["bad_limit"], "pc"] - 1).round(4)
     bad.to_csv(OUT / "bad_prints.csv", index=False)
     w("They include the ENRG drops of 2026-08-11 and 2026-09-28 and the VKTR drop of "
       "2026-09-28; every flagged row is listed in `bad_prints.csv`.\n")

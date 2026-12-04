@@ -1,6 +1,6 @@
 # IDX Volatility Forecasting Project Plan
 
-Dec 3, 2026 · @Daniswara Jati Reksopramudyo · revised after a check of Kala's data
+Dec 3, 2026 · revised after a check of Kala's data
 
 The project asks one question: does a machine learning model forecast next-week variance of IDX stocks better than HAR and GARCH baselines, out of sample? It runs at two speeds: a two-week fast track that already produces a complete result, and a ten-week full version that adds depth.
 

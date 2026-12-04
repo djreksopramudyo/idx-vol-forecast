@@ -94,6 +94,23 @@ a little. A test refetch of three names matched the snapshot exactly.
 Run the tests alone with `.venv/Scripts/python -m pytest` (50 tests: the IDX rules, data
 flags, the target, the folds and losses, and each model family on simulated data).
 
+## Data source and disclaimer
+
+Prices come from Yahoo Finance through the unofficial
+[yfinance](https://github.com/ranaroussi/yfinance) library. They are not part of this
+repository: `scripts/fetch_snapshot.py` downloads them to your machine, and using them is
+subject to Yahoo's terms, which allow personal, non-commercial use. The committed results
+contain only statistics and charts derived from them, not the prices themselves. This
+project is not affiliated with Yahoo or the Indonesia Stock Exchange.
+
+This is a research project, not investment advice. The forecasts are not a trading
+signal, and nothing here recommends buying or selling any security.
+
+## License
+
+Code is released under the [MIT License](LICENSE). The license covers the code and the
+write-up, not the Yahoo Finance data.
+
 ## Layout
 
 ```
