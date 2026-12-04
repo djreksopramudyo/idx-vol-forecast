@@ -42,9 +42,10 @@ def per_stock(train: pd.DataFrame, test: pd.DataFrame) -> tuple[pd.Series, int]:
     beta_p, smear_p = _fit(har_design(train), np.log(train["target"]))
     out = pd.Series(np.nan, index=test.index)
     fell_back = 0
+    by_ticker = dict(tuple(train.groupby("ticker")))
     for tk, te in test.groupby("ticker"):
-        tr = train[train["ticker"] == tk]
-        if len(tr) >= MIN_ROWS_PER_STOCK:
+        tr = by_ticker.get(tk)
+        if tr is not None and len(tr) >= MIN_ROWS_PER_STOCK:
             beta, smear = _fit(har_design(tr), np.log(tr["target"]))
         else:
             beta, smear = beta_p, smear_p

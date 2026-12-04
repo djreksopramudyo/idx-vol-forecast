@@ -84,10 +84,9 @@ def add_targets(daily: pd.DataFrame, h: int = HORIZON) -> pd.DataFrame:
 
     target       mean var_gk over t+1..t+h, floored at the one-tick variance of day t
     target_raw   the same before the floor
-    target_park, target_cc, target_yz   cross-check targets (not floored)
+    target_cc, target_yz   cross-check targets (not floored)
     floor_binds  the floor raised the target
     win_locked   a day in t+1..t+h closed at a price limit
-    win_stale    share of stale days in t+1..t+h
     """
     d = daily
     n_sess = int(d["sess"].max()) + 1
@@ -97,7 +96,7 @@ def add_targets(daily: pd.DataFrame, h: int = HORIZON) -> pd.DataFrame:
         return d.pivot(index="sess", columns="ticker", values=col).reindex(grid)
 
     fw = {c: forward_mean(wide(c).astype(float), h)
-          for c in ("var_gk", "var_park", "var_cc", "r_on", "r_oc", "rs")}
+          for c in ("var_gk", "var_cc", "rs")}
     # Yang-Zhang with zero-mean variances: the window is too short to demean.
     k = yz_weight(h)
     on2, oc2 = forward_mean(wide("r_on") ** 2, h), forward_mean(wide("r_oc") ** 2, h)
@@ -105,14 +104,12 @@ def add_targets(daily: pd.DataFrame, h: int = HORIZON) -> pd.DataFrame:
     has = wide("var_gk").notna()
     flag = lambda col: wide(col).astype(float).fillna(0.0)  # noqa: E731
     locked = forward_mean(((flag("locked_up") + flag("locked_down")) > 0).astype(float).where(has), h)
-    stale = forward_mean(flag("stale").where(has), h)
 
     def long(w: pd.DataFrame, name: str) -> pd.Series:
         return w.stack(future_stack=True).rename(name)
 
-    cols = pd.concat([long(fw["var_gk"], "target_raw"), long(fw["var_park"], "target_park"),
-                      long(fw["var_cc"], "target_cc"), long(yz, "target_yz"),
-                      long(locked, "win_locked"), long(stale, "win_stale")], axis=1)
+    cols = pd.concat([long(fw["var_gk"], "target_raw"), long(fw["var_cc"], "target_cc"),
+                      long(yz, "target_yz"), long(locked, "win_locked")], axis=1)
     out = d.join(cols, on=["sess", "ticker"])
     out["target"] = np.maximum(out["target_raw"], out["var_floor"]).where(out["target_raw"].notna())
     out["floor_binds"] = out["target_raw"] < out["var_floor"]

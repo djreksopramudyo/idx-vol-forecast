@@ -27,10 +27,8 @@ PANEL = ROOT / "data" / "processed" / "panel.parquet"
 PHASE2 = ROOT / "data" / "processed" / "forecasts_phase2.parquet"
 FORECASTS = ROOT / "data" / "processed" / "forecasts_phase3.parquet"
 OUT = ROOT / "results" / "phase3"
-FIRST_TEST = "2023-01-01"
-TICK_MAX = 0.01
-REFERENCE = "HAR (per stock)"
-SECOND_REF = "HAR + bad news (pooled)"
+FIRST_TEST, TICK_MAX = evaluate.FIRST_TEST, evaluate.TICK_MAX
+REFERENCE, SECOND_REF = evaluate.REFERENCE, evaluate.SECOND_REF
 BASELINES = ["EWMA", REFERENCE, "HAR (pooled)", SECOND_REF, "GARCH(1,1)"]
 ML_MODELS = [s.name for s in ml.SPECS]
 

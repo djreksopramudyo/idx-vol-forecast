@@ -1,5 +1,7 @@
 # Forecasting next-week variance of IDX stocks
 
+[![tests](https://github.com/djreksopramudyo/idx-vol-forecast/actions/workflows/tests.yml/badge.svg)](https://github.com/djreksopramudyo/idx-vol-forecast/actions/workflows/tests.yml)
+
 Can a model forecast the variance of an Indonesian (IDX) stock over the next five
 sessions better than the HAR baseline, using only what is known at today's close?
 

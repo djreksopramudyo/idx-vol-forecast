@@ -1,6 +1,6 @@
 """Phase 2: baselines on the walk-forward folds.
 
-    .venv/Scripts/python scripts/run_baselines.py [--workers N] [--max-stocks N]
+    .venv/Scripts/python scripts/run_baselines.py [--workers N]
 
 Reads data/processed/panel.parquet (from build_panel.py). Writes
 results/phase2/baselines.md, results/phase2/*.csv, results/phase2/config.json
@@ -32,10 +32,8 @@ from src.models import baselines, garch, har  # noqa: E402
 PANEL = ROOT / "data" / "processed" / "panel.parquet"
 FORECASTS = ROOT / "data" / "processed" / "forecasts_phase2.parquet"
 OUT = ROOT / "results" / "phase2"
-FIRST_TEST = "2023-01-01"
-TICK_MAX = 0.01
-REFERENCE = "HAR (per stock)"
-SECOND_REF = "HAR + bad news (pooled)"
+FIRST_TEST, TICK_MAX = evaluate.FIRST_TEST, evaluate.TICK_MAX
+REFERENCE, SECOND_REF = evaluate.REFERENCE, evaluate.SECOND_REF
 MODELS = ["Naive (last week)", "EWMA", REFERENCE, "HAR (pooled)", SECOND_REF,
           "GARCH(1,1)", "GJR-GARCH"]
 
@@ -71,7 +69,6 @@ def run_garch(panel, fold, names, sessions, workers):
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=6)
-    ap.add_argument("--max-stocks", type=int, default=0, help="debug: cap names per fold")
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
@@ -86,8 +83,6 @@ def main() -> None:
     tests, fold_info = [], []
     for fold in folds:
         names = data.eligible(panel, sessions[0], sessions[fold.train_last])
-        if args.max_stocks:
-            names = names[:args.max_stocks]
         in_names = panel["ticker"].isin(names) & usable_origin
         train = panel[in_names & fold.train_mask(panel["sess"])]
         test = panel[in_names & fold.test_mask(panel["sess"])].copy()

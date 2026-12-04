@@ -39,15 +39,14 @@ def load_snapshot(path: str | Path) -> pd.DataFrame:
     return df
 
 
-def snapshot_fingerprint(path: str | Path) -> dict:
-    """Row and ticker counts, date range and a hash of the columns the study reads.
+def snapshot_fingerprint(df: pd.DataFrame) -> dict:
+    """Row and ticker counts, date range and a hash of a ``load_snapshot`` frame.
 
     Prices are hashed at 6 significant digits so that float noise between two
     otherwise identical downloads does not change the hash.
     """
     import hashlib
 
-    df = load_snapshot(path)
     h = hashlib.sha256()
     cols = ["open", "high", "low", "close", "volume", "dividends", "splits"]
     text = df[["ticker"]].assign(date=df["date"].dt.strftime("%Y-%m-%d"),

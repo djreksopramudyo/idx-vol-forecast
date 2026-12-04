@@ -72,7 +72,7 @@ def main() -> None:
     lines: list[str] = []
     w = lines.append
     w("# Phase 1 data-quality report\n")
-    fp = data.snapshot_fingerprint(args.snapshot)
+    fp = data.snapshot_fingerprint(raw)
     w(f"Snapshot: `{Path(args.snapshot).name}` ({fp['rows']:,} rows, {fp['tickers']} tickers, "
       f"{fp['first']} to {fp['last']}, fingerprint `{fp['sha256_16']}`), fetched by "
       "`scripts/fetch_snapshot.py`. This report is written by `scripts/build_panel.py`.\n")

@@ -23,6 +23,12 @@ from scipy import stats
 
 HORIZON = 5
 
+# Study settings shared by the phase 2 to 4 scripts; change them here only.
+FIRST_TEST = "2023-01-01"            # first test block starts here
+TICK_MAX = 0.01                      # origins whose tick exceeds 1% of the price are left out
+REFERENCE = "HAR (per stock)"        # every comparison is against this model
+SECOND_REF = "HAR + bad news (pooled)"
+
 
 @dataclass(frozen=True)
 class Fold:

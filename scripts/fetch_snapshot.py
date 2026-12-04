@@ -113,7 +113,7 @@ def main() -> int:
         print(f"Incomplete download kept as {part}; {out} was not written. Run again.")
         return 1
     part.replace(out)
-    print("fingerprint:", data.snapshot_fingerprint(out))
+    print("fingerprint:", data.snapshot_fingerprint(data.load_snapshot(out)))
     return 0
 
 

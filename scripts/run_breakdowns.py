@@ -29,8 +29,7 @@ from src import evaluate, features, target  # noqa: E402
 PANEL = ROOT / "data" / "processed" / "panel.parquet"
 FORECASTS = ROOT / "data" / "processed" / "forecasts_phase3.parquet"
 OUT = ROOT / "results" / "phase4"
-REF = "HAR (per stock)"
-REF2 = "HAR + bad news (pooled)"
+REF, REF2 = evaluate.REFERENCE, evaluate.SECOND_REF
 BEST = "GBM (gamma)"
 SHOW = ["EWMA", REF2, "HAR + bad news (gamma fit)", "Gamma GLM", "GBM (log)", BEST]
 BLUE, ORANGE, INK, INK2, GRID = "#257de0", "#f47230", "#191919", "#666666", "#e5e5e5"
@@ -49,7 +48,7 @@ def window_flags(panel: pd.DataFrame) -> pd.DataFrame:
 
 
 def add_groups(res: pd.DataFrame, panel: pd.DataFrame, sessions: pd.DatetimeIndex) -> pd.DataFrame:
-    folds = {f.number: f for f in evaluate.make_folds(sessions, "2023-01-01")}
+    folds = {f.number: f for f in evaluate.make_folds(sessions, evaluate.FIRST_TEST)}
     cols = ["ticker", "date", "sess", "traded_close", "turnover", "mkt_w"]
     res = res.merge(panel[cols], on=["ticker", "date"], how="left")
     res = res.join(window_flags(panel), on=["sess", "ticker"])
