@@ -3,11 +3,12 @@
 Can a model forecast the variance of an Indonesian (IDX) stock over the next five
 sessions better than the HAR baseline, using only what is known at today's close?
 
-**Short answer: yes, by 15.8% on QLIKE, but most of the gain comes from fitting the right
-loss and adding a few features, not from the trees.** On weeks without a price-limit lock,
-gradient boosting fit on QLIKE is 7.7% ahead of HAR (Diebold-Mariano p < 0.001 after Holm).
-Across all weeks it is 15.8% ahead and ahead in all 8 folds, but the p-value is only 0.081,
-because half of that gain is earned in the 2.3% of weeks that contain a limit-down day.
+Yes. Gradient boosting fit on QLIKE beats per-stock HAR by 15.8% on QLIKE and is ahead in
+all 8 folds. Most of that comes from fitting the loss the forecast is judged by and from a
+few extra features; the trees themselves add 2.3 points. The all-weeks gain has a Holm
+p-value of only 0.081, because half of it is earned in the 2.3% of weeks that contain a
+limit-down day. On weeks without a price-limit lock the model is 7.7% ahead of HAR
+(Diebold-Mariano p < 0.001 after Holm).
 
 The full write-up is [results/phase4/result.md](results/phase4/result.md). The design and
 its reasoning are in [PLAN.md](PLAN.md).
@@ -32,39 +33,40 @@ are Holm-corrected across the 10 models.
 | Gradient boosting (log fit) | −7.7% | −9.5% | 7 / 8 | 0.322 | no |
 | **Gradient boosting (gamma fit)** | **−15.8%** | **−14.5%** | **8 / 8** | **0.081** | **yes** |
 
-Where the gain from per-stock HAR to the best model comes from: pooling with bad-news
-terms 3.2 points, fitting on QLIKE (gamma deviance) 4.5, extra features 5.8, trees 2.3.
+Going from per-stock HAR to the best model, pooling with bad-news terms gains 3.2 points,
+fitting on QLIKE (gamma deviance) 4.5, the extra features 5.8 and the trees 2.3.
 
 ![Gain by group](results/phase4/gain_by_group.png)
 
 ## Method in brief
 
-- **Data.** Daily bars for 612 IDX sharia stocks, 2021-01-04 to 2026-12-02, from Yahoo
-  Finance in one download (`auto_adjust=False`, with dividends and splits). Yahoo prices
-  are split-adjusted, so the traded price, which tick sizes and price limits depend on, is
-  rebuilt from the split history.
-- **Cleaning.** Session calendar from the cross-section, bad prints caught with the IDX
-  price-limit rules (the auto-rejection bands and their changes in 2020, 2023 and 2025 were
-  confirmed against the data), suspensions and stale bars flagged. See
-  [results/phase1/data_report.md](results/phase1/data_report.md).
-- **Target.** Mean daily variance over t+1..t+5, measured by Garman-Klass plus the squared
-  overnight return, floored at the variance of a one-tick move.
-- **Universe per fold.** Names with at most 20% stale days, median turnover of at least
-  Rp1 billion and 120 days in the training window, and a tick of at most 1% of the price at
-  the origin.
-- **Models.** Naive, EWMA, HAR (per stock, pooled, with bad-news terms), GARCH(1,1) and
-  GJR-GARCH with Student-t errors, ridge, lasso, a gamma GLM and histogram gradient
-  boosting. Hyperparameters are tuned on the last 20% of each training window, after the
-  same 5-session gap.
-- **Evaluation.** QLIKE on variance levels (MSE as a second loss), Diebold-Mariano on the
-  daily cross-sectional mean loss difference with Newey-West errors, Holm correction, and
-  the Model Confidence Set.
+The data is daily bars for 612 IDX sharia stocks, 2021-01-04 to 2026-12-02, from Yahoo
+Finance in one download (`auto_adjust=False`, with dividends and splits). Yahoo prices are
+split-adjusted, so the traded price, which tick sizes and price limits depend on, is
+rebuilt from the split history.
+
+The session calendar comes from the cross-section. Bad prints are caught with the IDX
+price-limit rules, whose auto-rejection bands and their changes in 2020, 2023 and 2025 I
+checked against the data, and suspensions and stale bars are flagged. Details are in
+[results/phase1/data_report.md](results/phase1/data_report.md).
+
+The target is the mean daily variance over t+1..t+5, measured by Garman-Klass plus the
+squared overnight return and floored at the variance of a one-tick move. Each fold uses
+names with at most 20% stale days, median turnover of at least Rp1 billion and 120 days in
+the training window, and a tick of at most 1% of the price at the origin.
+
+The models are naive, EWMA, HAR (per stock, pooled, with bad-news terms), GARCH(1,1) and
+GJR-GARCH with Student-t errors, ridge, lasso, a gamma GLM and histogram gradient boosting.
+Hyperparameters are tuned on the last 20% of each training window, after the same
+5-session gap. Forecasts are scored with QLIKE on variance levels, with MSE as a second
+loss, and compared with Diebold-Mariano tests on the daily cross-sectional mean loss
+difference (Newey-West errors), Holm correction and the Model Confidence Set.
 
 ## Limits
 
-The target is a daily range proxy, not intraday realized variance. Price limits cap the
-range on the days that matter most. The universe is today's sharia list, so delisted names
-are missing. Yahoo is the only source. This is a forecasting study, not a trading strategy.
+The target is a daily range proxy, since there is no intraday data. Price limits cap the
+range on limit days, and those days carry about half the gain. The universe is today's
+sharia list, so delisted names are missing. Yahoo is the only source.
 
 ## Reproduce
 
@@ -103,8 +105,8 @@ subject to Yahoo's terms, which allow personal, non-commercial use. The committe
 contain only statistics and charts derived from them, not the prices themselves. This
 project is not affiliated with Yahoo or the Indonesia Stock Exchange.
 
-This is a research project, not investment advice. The forecasts are not a trading
-signal, and nothing here recommends buying or selling any security.
+This is a research project and not investment advice. Nothing here recommends buying or
+selling any security, and the forecasts were never tested as a trading signal.
 
 ## License
 
