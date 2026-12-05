@@ -9,9 +9,10 @@ Steps, each a separate script that can also be run on its own:
   2. scripts/run_baselines.py    naive, EWMA, HAR, GARCH      results/phase2/
   3. scripts/run_ml.py           pooled linear and boosting   results/phase3/
   4. scripts/run_breakdowns.py   where the gain comes from    results/phase4/
-  5. pytest                      unit tests
+  5. scripts/run_robustness.py   other targets and horizons   results/phase5/
+  6. pytest                      unit tests
 
-Takes about five minutes on a 6-core laptop once the snapshot exists.
+Takes about 20 minutes on a 6-core laptop once the snapshot exists.
 """
 
 from __future__ import annotations
@@ -49,6 +50,7 @@ def main() -> int:
     run(["scripts/run_baselines.py", "--workers", str(args.workers)])
     run(["scripts/run_ml.py"])
     run(["scripts/run_breakdowns.py"])
+    run(["scripts/run_robustness.py"])
     if not args.skip_tests:
         run(["-m", "pytest", "-q"])
     print(f"\nAll steps finished in {time.time() - t0:.0f}s. Results are in results/.")

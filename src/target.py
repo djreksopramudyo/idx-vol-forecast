@@ -98,9 +98,13 @@ def add_targets(daily: pd.DataFrame, h: int = HORIZON) -> pd.DataFrame:
     fw = {c: forward_mean(wide(c).astype(float), h)
           for c in ("var_gk", "var_cc", "rs")}
     # Yang-Zhang with zero-mean variances: the window is too short to demean.
-    k = yz_weight(h)
-    on2, oc2 = forward_mean(wide("r_on") ** 2, h), forward_mean(wide("r_oc") ** 2, h)
-    yz = on2 + k * oc2 + (1 - k) * fw["rs"]
+    # It needs at least two days, so a 1-day target has none.
+    if h > 1:
+        k = yz_weight(h)
+        on2, oc2 = forward_mean(wide("r_on") ** 2, h), forward_mean(wide("r_oc") ** 2, h)
+        yz = on2 + k * oc2 + (1 - k) * fw["rs"]
+    else:
+        yz = fw["rs"] * np.nan
     has = wide("var_gk").notna()
     flag = lambda col: wide(col).astype(float).fillna(0.0)  # noqa: E731
     locked = forward_mean(((flag("locked_up") + flag("locked_down")) > 0).astype(float).where(has), h)

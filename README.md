@@ -40,6 +40,27 @@ fitting on QLIKE (gamma deviance) 4.5, the extra features 5.8 and the trees 2.3.
 
 ![Gain by group](results/phase4/gain_by_group.png)
 
+## Robustness
+
+The gain survives a change of target and horizon. Gradient boosting fit on QLIKE against
+per-stock HAR, on each setting's own folds:
+
+| Setting | QLIKE vs HAR | Folds ahead | Windows without a limit lock |
+| --- | ---: | ---: | ---: |
+| Main (5 days, Garman-Klass + overnight) | −15.8% | 8 / 8 | −7.8% |
+| Target measured by Yang-Zhang | −15.6% | 8 / 8 | −6.9% |
+| Target measured by squared returns | −16.7% | 8 / 8 | −9.9% |
+| 1-day horizon | −10.1% | 8 / 8 | −9.1% |
+| 22-day horizon | −11.1% | 6 / 8 | −10.4% |
+| Strict filters (104 names) | −25.3% | 5 / 8 | −1.7% |
+
+On the 1-day horizon the gain is significant after Holm (p < 0.001). The strict universe
+is too small to tell: its gain comes almost entirely from limit-locked weeks and none of
+its tests is significant. Permutation importance shows the model leans mostly on the
+monthly HAR term; the extra features (tick size, turnover change, market variance) each
+add 1% to 2% of QLIKE. Details in
+[results/phase5/robustness.md](results/phase5/robustness.md).
+
 ## Method in brief
 
 The data is daily bars for 612 IDX sharia stocks, 2021-01-04 to 2026-12-02, from Yahoo
@@ -81,8 +102,9 @@ python -m venv .venv
 ```
 
 `reproduce.py` downloads the snapshot to `data/raw/snapshot.db` if it is not there, then
-builds the panel, runs the baselines, the ML models and the breakdowns, and runs the
-tests. It takes about four minutes on a 6-core laptop after the download. Each step is also
+builds the panel, runs the baselines, the ML models, the breakdowns and the robustness
+checks, and runs the tests. It takes about 20 minutes on a 6-core laptop after the
+download, 15 of them for the robustness checks. Each step is also
 a script of its own in `scripts/`.
 
 Price data is not committed. The results here come from a snapshot with this fingerprint
@@ -95,7 +117,7 @@ Price data is not committed. The results here come from a snapshot with this fin
 Yahoo revises its history, so a fresh download can differ slightly and change the numbers
 a little. A test refetch of three names matched the snapshot exactly.
 
-Run the tests alone with `.venv/Scripts/python -m pytest` (51 tests: the IDX rules, data
+Run the tests alone with `.venv/Scripts/python -m pytest` (52 tests: the IDX rules, data
 flags, the target, the folds and losses, and each model family on simulated data).
 
 ## Data source and disclaimer
@@ -125,6 +147,7 @@ scripts/
   run_baselines.py        phase 2: naive, EWMA, HAR, GARCH
   run_ml.py               phase 3: pooled linear and boosting models
   run_breakdowns.py       phase 4: gains by regime, liquidity, price, limit locks
+  run_robustness.py       phase 5: other targets, horizons and filters; feature importance
   reproduce.py            all of the above, then the tests
 src/
   rules.py                IDX tick sizes, price limits and their history
@@ -135,5 +158,5 @@ src/
   reporting.py            comparison tables
   models/                 baselines, HAR, GARCH, ML
 tests/                    unit tests
-results/phase1..4/        reports, tables and charts written by the scripts
+results/phase1..5/        reports, tables and charts written by the scripts
 ```

@@ -116,18 +116,19 @@ def _fit_predict(spec: Spec, params: dict, x_fit, y_fit, x_pred) -> np.ndarray:
     return model.predict(x_pred)
 
 
-def validation_split(sess: pd.Series) -> tuple[pd.Series, pd.Series]:
+def validation_split(sess: pd.Series, gap: int = GAP) -> tuple[pd.Series, pd.Series]:
     """(inner-train, validation) masks: the last VAL_SHARE of sessions, after a gap."""
     s = np.sort(sess.unique())
     first_val = s[int(np.floor(len(s) * (1 - VAL_SHARE)))]
-    return sess <= first_val - GAP, sess >= first_val
+    return sess <= first_val - gap, sess >= first_val
 
 
-def fit_and_forecast(spec: Spec, train: pd.DataFrame, test: pd.DataFrame) -> tuple[pd.Series, dict]:
+def fit_and_forecast(spec: Spec, train: pd.DataFrame, test: pd.DataFrame,
+                     gap: int = GAP) -> tuple[pd.Series, dict]:
     """Tune on the validation block, refit on the whole window, forecast the test rows."""
     x_tr, x_te = design(train, spec.linear, spec.cols), design(test, spec.linear, spec.cols)
     y = train["target"].to_numpy()
-    inner, val = validation_split(train["sess"])
+    inner, val = validation_split(train["sess"], gap)
     inner, val = inner.to_numpy(), val.to_numpy()
 
     scores = []

@@ -150,7 +150,14 @@ What the decomposition says:
 - On the 97% of windows without a limit lock, the gamma models are 7.6–7.7% ahead of per-stock HAR with Holm p < 0.001. There the trees add nothing over the linear gamma model.
 - The gain holds in every regime and is largest in normal and turbulent markets. By liquidity it sits in the top and bottom thirds; by price, in names at Rp500–2,000.
 
-The project is complete enough to stop here. Phases 5 and 6 are the extension and the write-up.
+**Status, Dec 5, 2026: phase 5 done.** `.venv/Scripts/python scripts/run_robustness.py` (about 15 minutes) writes `results/phase5/robustness.md`. Each setting gets its own folds, with a gap of horizon + 1 sessions. Gradient boosting fit on QLIKE against per-stock HAR:
+
+- Target measured by Yang-Zhang: −15.6%; by squared close-to-close returns: −16.7%. Both ahead in 8 of 8 folds.
+- Horizon of 1 day: −10.1%, Holm p < 0.001, 8 of 8 folds. Horizon of 22 days: −11.1%, 6 of 8 folds, not significant.
+- Strict filters (stale share ≤ 10%, turnover ≥ Rp5 billion, tick ≤ 0.5%; 104 names): −25.3% on all rows but only −1.7% without limit-locked windows, and nothing significant.
+- Permutation importance: the monthly HAR term dominates; tick size, turnover change and market variance each add 1–2%. The linear gamma model also leans on the day-t return and its negative part, which are correlated, so their separate shares are overstated.
+
+Foreign flow was not added: the snapshot has no flow data. Phase 6 (README, tests on GitHub Actions, one-command reproduction) is also done.
 
 ## Repo structure and traps
 

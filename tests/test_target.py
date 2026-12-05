@@ -102,3 +102,12 @@ def test_floor_applies_to_flat_windows():
     p = build(df)
     assert p.loc[3, "floor_binds"] or p.loc[4, "floor_binds"]
     assert (p["target"].dropna() > 0).all()
+
+
+def test_other_horizons():
+    p1 = target.add_targets(target.add_daily(data.prepare(bars(40))), h=1)
+    assert np.allclose(p1["target_raw"].iloc[1:20], p1["var_gk"].shift(-1).iloc[1:20])
+    assert p1["target_yz"].isna().all()
+    p22 = target.add_targets(target.add_daily(data.prepare(bars(40))), h=22)
+    assert np.isclose(p22.loc[1, "target_raw"], p22["var_gk"].iloc[2:24].mean())
+    assert p22["target_raw"].iloc[-22:].isna().all()

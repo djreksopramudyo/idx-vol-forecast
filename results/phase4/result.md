@@ -66,6 +66,18 @@ the 15.8 points.
    problem is timing. Log-fit ridge and lasso do not beat HAR, and a naive last-week
    forecast is 265% worse.
 
+## Robustness (phase 5)
+
+Rerun on each setting's own folds, gradient boosting fit on QLIKE stays ahead of per-stock
+HAR when the target is measured by Yang-Zhang (−15.6%) or by squared close-to-close returns
+(−16.7%), and at horizons of 1 day (−10.1%, Holm p < 0.001, all 8 folds) and 22 days
+(−11.1%, 6 of 8 folds, not significant). On windows without a limit lock the gain is 6.9% to
+10.4% in all five of these settings. A strict universe of 104 liquid names gives a large
+all-rows gain (−25.3%) that comes from limit-locked weeks; on the other weeks it shrinks to
+1.7%, and none of its tests is significant. The extra features each add about 1% to 2% of
+QLIKE under permutation; the monthly HAR term carries most of the forecast. Figures are in
+`results/phase5/robustness.md`.
+
 ## What this says
 
 HAR is hard to beat when the model is fit the usual way, on log variance. Most of the
