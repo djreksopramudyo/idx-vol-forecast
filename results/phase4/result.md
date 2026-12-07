@@ -99,12 +99,3 @@ The universe is today's sharia list, without delisted names. Special monitoring 
 names priced above Rp50 are caught only by the stale-bar and tick filters. Yahoo is the
 only vendor, and the checks catch its known errors only in part. The study tests
 forecasts and no trading rule.
-
-## Resume line, filled in
-
-> Forecast 5-day forward variance (range-based proxy) for 252 IDX stocks under
-> expanding-window walk-forward validation (8 folds, 2023 to 2026), comparing HAR, GARCH
-> and pooled ML models. Gradient boosting fit on QLIKE beat HAR by 15.8% QLIKE, ahead in
-> all 8 folds (Diebold-Mariano p = 0.08 after Holm; 7.7%, p < 0.001, on weeks without a
-> price-limit lock). Most of the gain came from the loss function and features; trees
-> added 2.3 points.

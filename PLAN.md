@@ -116,7 +116,7 @@ Each phase ends with something you can show. If you move faster than planned, st
 
 Full pace is about 8 to 10 weeks alongside classes. Fast pace is about 2 weeks; phase 1 grew because the data needs more cleaning than planned.
 
-**Status, Dec 4, 2026: phase 1 done.** `python scripts/build_panel.py` builds `data/processed/panel.parquet` and `results/phase1/data_report.md` with four sanity plots; `python -m pytest` runs 36 tests. Under the default liquidity rule (stale share at most 20%, median turnover at least Rp1 billion, both measured in the training window), 169 to 198 names are eligible depending on the fold. That, not 615, is the N for the resume line.
+**Status, Dec 4, 2026: phase 1 done.** `python scripts/build_panel.py` builds `data/processed/panel.parquet` and `results/phase1/data_report.md` with four sanity plots; `python -m pytest` runs 36 tests. Under the default liquidity rule (stale share at most 20%, median turnover at least Rp1 billion, both measured in the training window), 169 to 198 names are eligible depending on the fold. That, not 615, is the N to report.
 
 **Status, Dec 4, 2026: phase 2 done.** `.venv/Scripts/python scripts/run_baselines.py` (about 40 seconds) writes `results/phase2/baselines.md`. Test sample: 152,544 stock-days, 252 names, 928 days, 8 folds; 46 tests pass. Results, QLIKE against per-stock HAR:
 
@@ -142,9 +142,9 @@ What the decomposition says:
 - **Most of the gain is the loss function and the features, not the trees.** Pooling with bad-news terms gives −3.2%. Fitting the same model with gamma loss (QLIKE) adds 4.5 points, the extra features add 5.8, and trees add 2.3. The MCS cannot separate the gamma GBM from the linear gamma model.
 - **It is not just QLIKE's taste for erring high.** After the best hindsight constant, the gamma models stay 13.8% and 16.9% ahead of HAR.
 - **Against per-stock HAR the gain is consistent but not significant at 5%** (8 of 8 folds, Holm p = 0.081). Against the stronger pooled HAR with bad-news terms it is significant (Holm p = 0.015).
-- **About half the gain sits in windows with a limit-locked day.** Without those windows (about 3% of rows), the gamma GBM's gain drops to −7.8%. Phase 4 should break the result down by this, by regime and by liquidity before any of it goes on a resume.
+- **About half the gain sits in windows with a limit-locked day.** Without those windows (about 3% of rows), the gamma GBM's gain drops to −7.8%. Phase 4 should break the result down by this, by regime and by liquidity before any of it is reported.
 
-**Status, Dec 4, 2026: phase 4 done.** `.venv/Scripts/python scripts/run_breakdowns.py` writes `results/phase4/breakdowns.md` and a chart, and `results/phase4/result.md` is the written result with a filled-in resume line. Findings:
+**Status, Dec 4, 2026: phase 4 done.** `.venv/Scripts/python scripts/run_breakdowns.py` writes `results/phase4/breakdowns.md` and a chart, and `results/phase4/result.md` is the written result. Findings:
 
 - 54% of the gain comes from the 2.3% of windows with a limit-down day, where every model forecasts only 46–67% of the realized proxy.
 - On the 97% of windows without a limit lock, the gamma models are 7.6–7.7% ahead of per-stock HAR with Holm p < 0.001. There the trees add nothing over the linear gamma model.
@@ -198,23 +198,6 @@ Traps to avoid:
 - **Survivorship and sharia-list changes:** state both as limits in the README.
 - **Thin trading:** stale bars, limit-locked days and one-tick ranges distort the proxy. Report results with and without them.
 - **Tuning on the test fold:** choose hyperparameters inside the training window only.
-
-## Resume and interview use
-
-Add the project to the resume only after phase 4 is done, and write only numbers you measured. A template to fill in with your own results:
-
-> Forecast 5-day forward variance (range-based proxy) for \[N\] IDX stocks, comparing HAR, GARCH and \[models\] under expanding-window walk-forward validation; \[the model\] \[beat / did not beat\] HAR by \[X\]% QLIKE (Diebold-Mariano p = \[value\], Newey-West errors on the cross-sectional mean loss), with the gain concentrated in \[regime\].
-
-In an interview, be ready to explain:
-
-- Why a range-based estimator replaces intraday data, what it gets wrong (the overnight gap, price discreteness, price limits) and how you handled each.
-- Why the 5-day target needs a gap between train and test, and Newey-West errors in the significance test.
-- Why QLIKE rather than MSE on log variance when the proxy is noisy.
-- How you separated a gain from pooling from a gain from the nonlinear model.
-- Why HAR is hard to beat, and what your result says about that.
-- What you would do with more data, such as intraday prices.
-
-Do not describe it as a trading strategy or claim profit. It is a forecasting study. If ML loses to HAR, say so; that answer shows you know how to test an idea properly.
 
 ## What changed from the first draft
 
